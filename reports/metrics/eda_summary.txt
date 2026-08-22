@@ -1,0 +1,10 @@
+=========================================
+Baseline Empirical Metrics (EDA Summary)
+=========================================
+Treatment Conversion Rate: 0.010681
+Control Conversion Rate:   0.005726
+Empirical ATE:            0.004955
+
+Sample Counts:
+Treatment Group Size:      42694
+Control Group Size:        21306

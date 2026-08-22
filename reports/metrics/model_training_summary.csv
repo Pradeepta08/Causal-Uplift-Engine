@@ -1,0 +1,9 @@
+Model,Artifact,Training_Time_Sec
+Baseline_XGBoost,models/baseline_xgb.pkl,0.34
+S_Learner,models/s_learner.pkl,0.39
+T_Learner,models/t_learner.pkl,0.65
+X_Learner,models/x_learner.pkl,0.4
+R_Learner,models/r_learner.pkl,0.59
+DR_Learner,models/dr_learner.pkl,0.35
+TransformedOutcome_Learner,models/transformed_outcome.pkl,0.41
+LightGBM_Causal,models/lgbm_causal.pkl,2.52

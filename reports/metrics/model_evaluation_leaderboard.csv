@@ -1,0 +1,9 @@
+Model,Qini_AUC
+S_Learner_CATE,32.0737
+X_Learner_CATE,31.8666
+R_Learner_CATE,29.1322
+LightGBM_CATE,28.7621
+TransformedOutcome_CATE,28.2798
+DR_Learner_CATE,28.2246
+T_Learner_CATE,27.9299
+Baseline_Pred,18.3566

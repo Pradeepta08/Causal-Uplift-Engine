@@ -1,0 +1,9 @@
+============================================================
+ CAUSAL ROBUSTNESS: PLACEBO REFUTATION TEST
+============================================================
+
+Original S-Learner Qini: ~32.07
+Placebo Qini Score:      -1.1657
+
+Conclusion:
+ PASSED: The model ignores random noise, proving it captures true causal signal.
