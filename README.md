@@ -45,7 +45,7 @@ The customer base is categorized into four actionable segments using predicted u
 Eight candidate meta-learner architectures were evaluated on held-out test data using the **Area Under the Qini Curve (Qini AUC)** to quantify cumulative incremental gains:
 
 **Core Objective — Conditional Average Treatment Effect (CATE):**  
-Tau(X) = E[Y | X, T=1] - E[Y | X, T=0]
+$$\tau(X) = \mathbb{E}[Y \mid X, T=1] - \mathbb{E}[Y \mid X, T=0]$$
 > **In plain terms:** We predict how much *higher* a customer's chance of buying becomes specifically because we emailed them, subtracting out what they would have bought anyway.
 
 | Model Architecture | Methodology | Qini AUC Score | Rank / Status |
@@ -61,9 +61,28 @@ Tau(X) = E[Y | X, T=1] - E[Y | X, T=0]
 
 ---
 
+## 🎯 Multi-Treatment Causal Policy Optimization
+
+The engine extends binary uplift into multi-arm campaign optimization. Instead of a single intervention flag, it estimates counterfactual treatment effects across distinct marketing creatives against the holdout baseline:
+
+$$\tau_{\text{mens}}(X) = \mathbb{E}[Y \mid X, T = \text{Mens}] - \mathbb{E}[Y \mid X, T = \text{Holdout}]$$
+
+$$\tau_{\text{womens}}(X) = \mathbb{E}[Y \mid X, T = \text{Womens}] - \mathbb{E}[Y \mid X, T = \text{Holdout}]$$
+
+### Optimal Policy Distribution ($N = 64,000$)
+
+| Policy Decision | Targeted Users | Population Share | Strategic Action |
+| :--- | :---: | :---: | :--- |
+| **Holdout (No E-Mail)** | 55,382 | **86.53%** | Suppress contact (Negative/zero incremental uplift) |
+| **Send Mens E-Mail** | 7,161 | **11.19%** | Route dynamically to Men's product creative |
+| **Send Womens E-Mail** | 1,457 | **2.28%** | Route dynamically to Women's product creative |
+
+*Output artifact: `data/processed/multi_treatment_policy.csv` contains individualized per-customer uplift scores and routing flags.*
+
 ## 🛡️ Robustness Validation: Placebo Refutation Test
 
 To confirm that model predictions reflect genuine causal signal rather than spurious correlation, a placebo refutation test was conducted by replacing treatment assignments with random Bernoulli noise ($\alpha = 0.5$):
+
 
 ============================================================
 🛡️ CAUSAL ROBUSTNESS: PLACEBO REFUTATION TEST
@@ -73,3 +92,22 @@ Placebo Qini Score (Noise):    -1.1657
 
 Conclusion:
 ✅ PASSED: The model rejects randomized noise, confirming true causal signal.
+
+---
+
+## 📊 Visual Diagnostics & Explainability
+
+### 1. Cumulative Qini Gain Curves
+The Qini curve quantifies cumulative incremental conversions gained as a function of the targeted customer population. The S-Learner and X-Learner meta-learners significantly outperform both random allocation and non-causal propensity baselines.
+
+![Qini Curve Comparison](reports/figures/qini_curve_comparison.png)
+
+### 2. Heterogeneous Feature Attribution (SHAP)
+Using TreeExplainer on the causal estimator, SHAP values isolate which customer attributes drive sensitivity to marketing interventions. Historical spend amounts, recency, and past multi-channel purchase behavior emerge as the strongest moderators of treatment effect.
+
+![SHAP Feature Importance](reports/figures/shap_summary_plot.png)
+
+### 3. Positivity & Propensity Overlap
+Validates the unconfoundedness and positivity assumptions by verifying that treatment and control groups share common support across the estimated propensity distribution.
+
+![Propensity Overlap](reports/figures/propensity_overlap.png)
